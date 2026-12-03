@@ -1,21 +1,16 @@
-roles
+ansible/roles/
 └── webserver
     ├── README.md
     ├── defaults
-    │   └── main.yml
-    ├── files
-    │   └── .gitkeep
+    │   └── main.yml
     ├── handlers
-    │   └── main.yml
+    │   └── main.yml
     ├── meta
-    │   └── main.yml
+    │   └── main.yml
     ├── tasks
-    │   └── main.yml
-    ├── templates
-    │   ├── index.html.j2
-    │   └── nginx.conf.j2
-    ├── tests
-    │   ├── inventory
-    │   └── test.yml
-    └── vars
-        └── main.yml
+    │   └── main.yml
+    └── templates
+        ├── index.html.j2
+        └── nginx.conf.j2
+
+7 directories, 7 files
