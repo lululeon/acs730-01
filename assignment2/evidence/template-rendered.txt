@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ACS730 Assignment 2</title>
+  </head>
+  <body>
+    <h1>ACS730 Assignment 2</h1>
+    <p>One end state reached two ways: Ansible converge vs Packer golden AMI</p>
+    <ul>
+      <li>Application: acs730-web v1.0.0</li>
+      <li>Service account: acs730web</li>
+      <li>Web root: /opt/acs730-web</li>
+      <li>Listen port: 80</li>
+      <li>Health endpoint: /healthz</li>
+      <li>Provisioning method: ansible-converge</li>
+      <li>Distribution: Amazon 2023</li>
+    </ul>
+  </body>
+</html>
