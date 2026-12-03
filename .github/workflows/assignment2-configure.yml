@@ -1,0 +1,103 @@
+name: assignment2-configure
+
+on:
+  pull_request:
+    paths:
+      - 'assignment2/**'
+      - '.github/workflows/assignment2-configure.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'assignment2/**'
+      - '.github/workflows/assignment2-configure.yml'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Apply Terraform and immediately converge with Ansible (creates AWS resources)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: assignment2-terraform
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+  TF_IN_AUTOMATION: "true"
+
+jobs:
+  configure:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: assignment2/terraform
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Ansible, AWS collections, and boto3
+        run: |
+          python3 -m pip install --quiet "ansible-core>=2.16" boto3 botocore
+          ansible-galaxy collection install amazon.aws community.aws
+
+      - name: Install SSM Session Manager plugin
+        run: |
+          curl -sSfL -o /tmp/ssm.deb \
+            "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb"
+          sudo dpkg -i /tmp/ssm.deb
+          session-manager-plugin --version
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.3
+          terraform_wrapper: false
+
+      - name: terraform fmt check
+        run: terraform fmt -check -recursive
+
+      - name: terraform init
+        run: terraform init -input=false
+
+      - name: terraform validate
+        run: terraform validate
+
+      - name: terraform plan
+        run: terraform plan -input=false
+
+      - name: terraform apply
+        if: github.event_name == 'workflow_dispatch' && inputs.apply
+        run: terraform apply -input=false -auto-approve
+
+      - name: Converge instances with Ansible
+        if: github.event_name == 'workflow_dispatch' && inputs.apply
+        working-directory: assignment2/ansible
+        run: |
+          for i in $(seq 1 30); do
+            COUNT=$(ansible-inventory -i inventory/ --list | python3 -c "import json,sys; print(len(json.load(sys.stdin).get('role_web',{}).get('hosts',[])))")
+            if [ "$COUNT" -ge 2 ] && ansible -i inventory/ role_web -m ansible.builtin.ping; then
+              break
+            fi
+            echo "Waiting for SSM targets to come online ($i/30, discovered=$COUNT)..."
+            sleep 10
+          done
+          ansible-playbook -i inventory/ site.yml -l role_web
+
+      - name: Verify web endpoints
+        if: github.event_name == 'workflow_dispatch' && inputs.apply
+        run: |
+          for ip in $(terraform output -json web_public_ips | python3 -c "import json,sys; print('\n'.join(json.load(sys.stdin)))"); do
+            curl -fsS -m 5 "http://${ip}/" >/dev/null
+            curl -fsS -m 5 "http://${ip}/healthz"
+          done
