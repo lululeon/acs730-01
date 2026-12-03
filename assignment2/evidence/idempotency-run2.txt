@@ -1,0 +1,35 @@
+
+PLAY [Configure ACS730 Assignment 2 web servers] *******************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [i-0a1ece3bb2489b75f]
+ok: [i-04a9f946026a917b2]
+
+TASK [webserver : Install required web server packages] ************************
+ok: [i-0a1ece3bb2489b75f]
+ok: [i-04a9f946026a917b2]
+
+TASK [webserver : Create unprivileged application owner account] ***************
+ok: [i-0a1ece3bb2489b75f]
+ok: [i-04a9f946026a917b2]
+
+TASK [webserver : Ensure application root directory exists] ********************
+ok: [i-04a9f946026a917b2]
+ok: [i-0a1ece3bb2489b75f]
+
+TASK [webserver : Render landing page from template] ***************************
+ok: [i-0a1ece3bb2489b75f]
+ok: [i-04a9f946026a917b2]
+
+TASK [webserver : Configure Nginx server from template] ************************
+ok: [i-0a1ece3bb2489b75f]
+ok: [i-04a9f946026a917b2]
+
+TASK [webserver : Ensure nginx service is enabled and running] *****************
+ok: [i-0a1ece3bb2489b75f]
+ok: [i-04a9f946026a917b2]
+
+PLAY RECAP *********************************************************************
+i-04a9f946026a917b2        : ok=7    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+i-0a1ece3bb2489b75f        : ok=7    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
