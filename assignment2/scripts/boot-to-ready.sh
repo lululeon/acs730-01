@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# boot-to-ready.sh <label> <host> <start-epoch-seconds>
+#
+# Polls http://<host>/ until it returns HTTP 200, then prints elapsed seconds
+# since <start-epoch-seconds> (captured immediately when RunInstances returned).
+set -euo pipefail
+
+label=${1:?usage: boot-to-ready.sh <label> <host> <start-epoch>}
+host=${2:?usage: boot-to-ready.sh <label> <host> <start-epoch>}
+start=${3:?usage: boot-to-ready.sh <label> <host> <start-epoch>}
+
+until curl -fsS -m 2 "http://${host}/" >/dev/null 2>&1; do
+  sleep 1
+done
+
+echo "${label}: $(( $(date +%s) - start )) seconds"

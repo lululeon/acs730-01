@@ -1,0 +1,15 @@
+#SPDX-License-Identifier: MIT-0
+galaxy_info:
+  author: lluttero
+  description: Idempotent Nginx webserver role for ACS730 Assignment 2
+  license: MIT-0
+  min_ansible_version: "2.16"
+  platforms:
+    - name: Amazon
+      versions:
+        - "2023"
+  galaxy_tags:
+    - web
+    - nginx
+
+dependencies: []
