@@ -1,0 +1,329 @@
+=== Before teardown: 2026-12-04T04:16:36Z ===
+--- S3 state key ---
+2026-12-04 03:17:58      14603 terraform.tfstate
+--- terraform state list ---
+data.aws_ssm_parameter.al2023
+aws_instance.web[0]
+aws_instance.web[1]
+aws_security_group.web
+
+=== terraform destroy ===
+data.aws_ssm_parameter.al2023: Reading...
+aws_security_group.web: Refreshing state... [id=sg-026ad8fbccaa40ad1]
+data.aws_ssm_parameter.al2023: Read complete after 0s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+aws_instance.web[0]: Refreshing state... [id=i-03056ea0218cc8282]
+aws_instance.web[1]: Refreshing state... [id=i-0a3e5554bf442ba8a]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_instance.web[0] will be destroyed
+  - resource "aws_instance" "web" {
+      - ami                                  = "ami-000d209a4fc9822c4" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:946258861229:instance/i-03056ea0218cc8282" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "us-east-1d" -> null
+      - cpu_core_count                       = 1 -> null
+      - cpu_threads_per_core                 = 2 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "LabInstanceProfile" -> null
+      - id                                   = "i-03056ea0218cc8282" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-0ac40121cbc002692" -> null
+      - private_dns                          = "ip-172-31-24-130.ec2.internal" -> null
+      - private_ip                           = "172.31.24.130" -> null
+      - public_dns                           = "ec2-100-26-35-90.compute-1.amazonaws.com" -> null
+      - public_ip                            = "100.26.35.90" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [
+          - "acs730-assignment2-sg",
+        ] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-0eb06aa85a6acf645" -> null
+      - tags                                 = {
+          - "Assignment" = "assignment2"
+          - "Name"       = "acs730-assn2-web-0"
+          - "Project"    = "acs730"
+          - "Role"       = "web"
+        } -> null
+      - tags_all                             = {
+          - "Assignment" = "assignment2"
+          - "ManagedBy"  = "terraform"
+          - "Name"       = "acs730-assn2-web-0"
+          - "Project"    = "acs730"
+          - "Role"       = "web"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-026ad8fbccaa40ad1",
+        ] -> null
+        # (7 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/xvda" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:us-east-1:946258861229:key/3d8199a5-5a89-4ab8-8747-59293b36573f" -> null
+          - tags                  = {} -> null
+          - tags_all              = {
+              - "Assignment" = "assignment2"
+              - "ManagedBy"  = "terraform"
+              - "Project"    = "acs730"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-0a49f10b081906b35" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+
+  # aws_instance.web[1] will be destroyed
+  - resource "aws_instance" "web" {
+      - ami                                  = "ami-000d209a4fc9822c4" -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:946258861229:instance/i-0a3e5554bf442ba8a" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "us-east-1d" -> null
+      - cpu_core_count                       = 1 -> null
+      - cpu_threads_per_core                 = 2 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "LabInstanceProfile" -> null
+      - id                                   = "i-0a3e5554bf442ba8a" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-02b9c3ce1948cf0a8" -> null
+      - private_dns                          = "ip-172-31-21-194.ec2.internal" -> null
+      - private_ip                           = "172.31.21.194" -> null
+      - public_dns                           = "ec2-204-236-197-17.compute-1.amazonaws.com" -> null
+      - public_ip                            = "204.236.197.17" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [
+          - "acs730-assignment2-sg",
+        ] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-0eb06aa85a6acf645" -> null
+      - tags                                 = {
+          - "Assignment" = "assignment2"
+          - "Name"       = "acs730-assn2-web-1"
+          - "Project"    = "acs730"
+          - "Role"       = "web"
+        } -> null
+      - tags_all                             = {
+          - "Assignment" = "assignment2"
+          - "ManagedBy"  = "terraform"
+          - "Name"       = "acs730-assn2-web-1"
+          - "Project"    = "acs730"
+          - "Role"       = "web"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-026ad8fbccaa40ad1",
+        ] -> null
+        # (7 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/xvda" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:us-east-1:946258861229:key/3d8199a5-5a89-4ab8-8747-59293b36573f" -> null
+          - tags                  = {} -> null
+          - tags_all              = {
+              - "Assignment" = "assignment2"
+              - "ManagedBy"  = "terraform"
+              - "Project"    = "acs730"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-02d7c211ff8cfdae7" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+
+  # aws_security_group.web will be destroyed
+  - resource "aws_security_group" "web" {
+      - arn                    = "arn:aws:ec2:us-east-1:946258861229:security-group/sg-026ad8fbccaa40ad1" -> null
+      - description            = "ACS730 Assignment 2 web servers -- HTTP only, no port 22 (managed via SSM)" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Allow outbound HTTPS for SSM agent and OS package repositories"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-026ad8fbccaa40ad1" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTP web traffic"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "acs730-assignment2-sg" -> null
+      - owner_id               = "946258861229" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "acs730-assignment2-sg"
+        } -> null
+      - tags_all               = {
+          - "Assignment" = "assignment2"
+          - "ManagedBy"  = "terraform"
+          - "Name"       = "acs730-assignment2-sg"
+          - "Project"    = "acs730"
+        } -> null
+      - vpc_id                 = "vpc-00b0db32410d6a1f0" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+Plan: 0 to add, 0 to change, 3 to destroy.
+
+Changes to Outputs:
+  - effective_ami_id    = "ami-000d209a4fc9822c4" -> null
+  - first_web_public_ip = "100.26.35.90" -> null
+  - security_group_id   = "sg-026ad8fbccaa40ad1" -> null
+  - web_instance_ids    = [
+      - "i-03056ea0218cc8282",
+      - "i-0a3e5554bf442ba8a",
+    ] -> null
+  - web_public_ips      = [
+      - "100.26.35.90",
+      - "204.236.197.17",
+    ] -> null
+aws_instance.web[1]: Destroying... [id=i-0a3e5554bf442ba8a]
+aws_instance.web[0]: Destroying... [id=i-03056ea0218cc8282]
+aws_instance.web[1]: Still destroying... [id=i-0a3e5554bf442ba8a, 10s elapsed]
+aws_instance.web[0]: Still destroying... [id=i-03056ea0218cc8282, 10s elapsed]
+aws_instance.web[0]: Still destroying... [id=i-03056ea0218cc8282, 20s elapsed]
+aws_instance.web[1]: Still destroying... [id=i-0a3e5554bf442ba8a, 20s elapsed]
+aws_instance.web[1]: Destruction complete after 20s
+aws_instance.web[0]: Still destroying... [id=i-03056ea0218cc8282, 30s elapsed]
+aws_instance.web[0]: Destruction complete after 30s
+aws_security_group.web: Destroying... [id=sg-026ad8fbccaa40ad1]
+aws_security_group.web: Destruction complete after 0s
+
+Destroy complete! Resources: 3 destroyed.
+
+=== After destroy ===
+state entries: 0
+
+=== Golden AMI teardown: 2026-12-04T04:22:17Z ===
+{
+    "Return": true,
+    "DeleteSnapshotResults": []
+}
+deregistered ami-0500554b31de10a74
+deleted snap-09111e20fac74544e
+--- owned AMIs remaining (blank = none) ---
+--- owned snapshots remaining (blank = none) ---

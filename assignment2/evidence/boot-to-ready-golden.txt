@@ -1,0 +1,6 @@
+Path: golden AMI (ami-0500554b31de10a74, baked by Packer from the same 'webserver' role; no configuration at boot)
+Clock start: date +%s taken immediately after 'aws ec2 run-instances' returned (epoch 1796357588, 2026-12-04T04:13:08Z)
+Clock stop: first 'curl -fsS http://<public-ip>/' returning HTTP 200 (scripts/boot-to-ready.sh, 1 s poll)
+Inside the clock: launch, boot, nginx start from the baked image
+Page served: Provisioning method: golden-ami
+golden-ami: 20 seconds
