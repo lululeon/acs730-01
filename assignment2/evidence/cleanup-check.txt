@@ -1,0 +1,42 @@
+
+=== EC2 instances (workstation is expected; anything else should usually be gone) ===
+----------------------------------------------------------------------
+|                          DescribeInstances                         |
++----------------------+-----------+----------+----------------------+
+|  i-0c750837d39380b53 |  t3.micro |  running |  acs730-workstation  |
++----------------------+-----------+----------+----------------------+
+
+=== AMIs you own (their snapshots bill continuously) ===
+
+=== EBS snapshots you own ===
+
+=== Unattached EBS volumes (billing while 'available') ===
+
+=== Security groups (default and your workstation's are expected) ===
+---------------------------------------------
+|          DescribeSecurityGroups           |
++-----------------------+-------------------+
+|  sg-0125815a8a97f48c9 |  launch-wizard-1  |
+|  sg-0278a74dd9539b1f3 |  default          |
++-----------------------+-------------------+
+
+=== Key pairs (vockey is Academy's; others should exist only mid-lab) ===
+------------------
+|DescribeKeyPairs|
++----------------+
+|  vockey        |
++----------------+
+
+=== S3 buckets (your tfstate bucket is expected and stays all term) ===
+2026-11-19 08:21:39 acs730-lab6-ssm-946258861229
+2026-10-02 03:10:32 acs730-tfstate-946258861229-946258861229-us-east-1-an
+
+=== Terraform states that still track resources (destroy before deadline) ===
+✅ /home/ec2-user/acs730-01/assignment1/terraform/dev: state empty
+✅ /home/ec2-user/acs730-01/assignment1/terraform/prod: state empty
+✅ /home/ec2-user/acs730-01/assignment1/terraform/staging: state empty
+✅ /home/ec2-user/acs730-01/assignment2/terraform: state empty
+✅ /home/ec2-user/acs730-01/lab5: state empty
+✅ /home/ec2-user/acs730-01/lab6/terraform: state empty
+
+🎉 Nothing unexpected found. Your workstation stops automatically when the session ends.

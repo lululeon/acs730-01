@@ -1,0 +1,5 @@
+Path: converge-on-boot (plain AL2023 ami-000d209a4fc9822c4, then Ansible role 'webserver' over SSM)
+Clock start: date +%s taken immediately after 'aws ec2 run-instances' returned (epoch 1796356979, 2026-12-04T04:02:59Z)
+Clock stop: first 'curl -fsS http://<public-ip>/' returning HTTP 200 (scripts/boot-to-ready.sh, 1 s poll)
+Inside the clock: launch, boot, SSM agent registration, inventory discovery, ansible-playbook site.yml (ok=8 changed=7 failed=0), nginx start
+ansible-converge: 75 seconds
