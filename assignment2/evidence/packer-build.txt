@@ -1,0 +1,85 @@
+[1;32mgolden-web.amazon-ebs.web: output will be in this color.[0m
+
+[1;32m==> golden-web.amazon-ebs.web: Prevalidating any provided VPC information[0m
+[1;32m==> golden-web.amazon-ebs.web: Prevalidating AMI Name: acs730-assignment2-web-20261203-213919[0m
+[0;32m    golden-web.amazon-ebs.web: Found Image ID: ami-02771ddfb8e749b97[0m
+[1;32m==> golden-web.amazon-ebs.web: Creating temporary keypair: packer_6b11e187-ffe4-1657-8dd7-9d1a05168a2e[0m
+[1;32m==> golden-web.amazon-ebs.web: Creating temporary security group for this instance: packer_6b11e188-73a5-d244-6ca3-b8931d8d62d4[0m
+[1;32m==> golden-web.amazon-ebs.web: Authorizing access to port 22 from [0.0.0.0/0] in the temporary security groups...[0m
+[1;32m==> golden-web.amazon-ebs.web: Launching a source AWS instance...[0m
+[0;32m    golden-web.amazon-ebs.web: Instance ID: i-0af3020c9857734b9[0m
+[1;32m==> golden-web.amazon-ebs.web: Waiting for instance (i-0af3020c9857734b9) to become ready...[0m
+[1;32m==> golden-web.amazon-ebs.web: Using SSH communicator to connect: 32.201.33.73[0m
+[1;32m==> golden-web.amazon-ebs.web: Waiting for SSH to become available...[0m
+[1;32m==> golden-web.amazon-ebs.web: Connected to SSH![0m
+[1;32m==> golden-web.amazon-ebs.web: Provisioning with Ansible...[0m
+[0;32m    golden-web.amazon-ebs.web: Not using Proxy adapter for Ansible run:
+    golden-web.amazon-ebs.web: 	Using ssh keys from Packer communicator...[0m
+[1;32m==> golden-web.amazon-ebs.web: Executing Ansible: ansible-playbook -e packer_build_name="web" -e packer_builder_type=amazon-ebs --ssh-extra-args '-o IdentitiesOnly=yes' --scp-extra-args '-O' --extra-vars provisioning_method=golden-ami -e ansible_ssh_private_key_file=/tmp/ansible-key2676346608 -i /tmp/packer-provisioner-ansible2448641454 /home/leona/assignments/acs730/acs730-01/assignment2/ansible/site.yml[0m
+[0;32m    golden-web.amazon-ebs.web: /home/leona/.local/venvs/ansible/lib/python3.12/site-packages/ansible/_internal/_ssh/_ssh_agent.py:18: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.[0m
+[0;32m    golden-web.amazon-ebs.web:   from cryptography.hazmat.primitives.asymmetric.dsa import ([0m
+[0;32m    golden-web.amazon-ebs.web:[0m
+[0;32m    golden-web.amazon-ebs.web: PLAY [Configure ACS730 Assignment 2 web servers] *******************************[0m
+[0;32m    golden-web.amazon-ebs.web:[0m
+[0;32m    golden-web.amazon-ebs.web: TASK [Gathering Facts] *********************************************************[0m
+[0;32m    golden-web.amazon-ebs.web: [WARNING]: Host 'default' is using the discovered Python interpreter at '/usr/bin/python3.9', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.21/reference_appendices/interpreter_discovery.html for more information.[0m
+[0;32m    golden-web.amazon-ebs.web: ok: [default][0m
+[0;32m    golden-web.amazon-ebs.web:[0m
+[0;32m    golden-web.amazon-ebs.web: TASK [webserver : Install required web server packages] ************************[0m
+[0;32m    golden-web.amazon-ebs.web: changed: [default][0m
+[0;32m    golden-web.amazon-ebs.web:[0m
+[0;32m    golden-web.amazon-ebs.web: TASK [webserver : Create unprivileged application owner account] ***************[0m
+[0;32m    golden-web.amazon-ebs.web: changed: [default][0m
+[0;32m    golden-web.amazon-ebs.web:[0m
+[0;32m    golden-web.amazon-ebs.web: TASK [webserver : Ensure application root directory exists] ********************[0m
+[0;32m    golden-web.amazon-ebs.web: changed: [default][0m
+[0;32m    golden-web.amazon-ebs.web:[0m
+[0;32m    golden-web.amazon-ebs.web: TASK [webserver : Render landing page from template] ***************************[0m
+[0;32m    golden-web.amazon-ebs.web: changed: [default][0m
+[0;32m    golden-web.amazon-ebs.web:[0m
+[0;32m    golden-web.amazon-ebs.web: TASK [webserver : Configure Nginx server from template] ************************[0m
+[0;32m    golden-web.amazon-ebs.web: changed: [default][0m
+[0;32m    golden-web.amazon-ebs.web:[0m
+[0;32m    golden-web.amazon-ebs.web: TASK [webserver : Ensure nginx service is enabled and running] *****************[0m
+[0;32m    golden-web.amazon-ebs.web: changed: [default][0m
+[0;32m    golden-web.amazon-ebs.web:[0m
+[0;32m    golden-web.amazon-ebs.web: RUNNING HANDLER [webserver : Restart nginx] ************************************[0m
+[0;32m    golden-web.amazon-ebs.web: changed: [default][0m
+[0;32m    golden-web.amazon-ebs.web:[0m
+[0;32m    golden-web.amazon-ebs.web: PLAY RECAP *********************************************************************[0m
+[0;32m    golden-web.amazon-ebs.web: default                    : ok=8    changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0[0m
+[0;32m    golden-web.amazon-ebs.web:[0m
+[1;32m==> golden-web.amazon-ebs.web: Stopping the source instance...[0m
+[0;32m    golden-web.amazon-ebs.web: Stopping instance[0m
+[1;32m==> golden-web.amazon-ebs.web: Waiting for the instance to stop...[0m
+[1;32m==> golden-web.amazon-ebs.web: Creating AMI acs730-assignment2-web-20261203-213919 from instance i-0af3020c9857734b9[0m
+[1;32m==> golden-web.amazon-ebs.web: Attaching run tags to AMI...[0m
+[0;32m    golden-web.amazon-ebs.web: AMI: ami-0500554b31de10a74[0m
+[1;32m==> golden-web.amazon-ebs.web: Waiting for AMI to become ready...[0m
+[1;32m==> golden-web.amazon-ebs.web: Skipping Enable AMI deprecation...[0m
+[1;32m==> golden-web.amazon-ebs.web: Skipping Enable AMI deregistration protection...[0m
+[1;32m==> golden-web.amazon-ebs.web: Adding tags to AMI (ami-0500554b31de10a74)...[0m
+[1;32m==> golden-web.amazon-ebs.web: Tagging snapshot: snap-09111e20fac74544e[0m
+[1;32m==> golden-web.amazon-ebs.web: Creating AMI tags[0m
+[0;32m    golden-web.amazon-ebs.web: Adding tag: "Assignment": "assignment2"[0m
+[0;32m    golden-web.amazon-ebs.web: Adding tag: "Name": "acs730-assignment2-web-20261203-213919"[0m
+[0;32m    golden-web.amazon-ebs.web: Adding tag: "Project": "acs730"[0m
+[0;32m    golden-web.amazon-ebs.web: Adding tag: "Role": "web"[0m
+[1;32m==> golden-web.amazon-ebs.web: Creating snapshot tags[0m
+[1;32m==> golden-web.amazon-ebs.web: Terminating the source AWS instance...[0m
+[1;32m==> golden-web.amazon-ebs.web: Cleaning up any extra volumes...[0m
+[1;32m==> golden-web.amazon-ebs.web: No volumes to clean up, skipping[0m
+[1;32m==> golden-web.amazon-ebs.web: Deleting temporary security group...[0m
+[1;32m==> golden-web.amazon-ebs.web: Deleting temporary keypair...[0m
+[1;32m==> golden-web.amazon-ebs.web: Running post-processor:  (type manifest)[0m
+[1;32mBuild 'golden-web.amazon-ebs.web' finished after 6 minutes 9 seconds.[0m
+
+==> Wait completed after 6 minutes 9 seconds
+
+==> Builds finished. The artifacts of successful builds are:
+--> golden-web.amazon-ebs.web: AMIs were created:
+us-east-1: ami-0500554b31de10a74
+
+--> golden-web.amazon-ebs.web: AMIs were created:
+us-east-1: ami-0500554b31de10a74
+
