@@ -29,3 +29,33 @@ kubectl -n lab7 get deployment,svc,endpoints,pods -o wide \
 
 kubectl -n lab7 scale deployment/acs730-lab4 --replicas=2
 ```
+
+Github runner install
+
+```sh
+gh auth status
+REPO="$(gh repo view --json nameWithOwner --jq .nameWithOwner)" && echo "$REPO"
+
+mkdir -p ~/actions-runner && cd ~/actions-runner
+URL="$(gh api repos/$REPO/actions/runners/downloads \
+  --jq '.[] | select(.os=="linux" and .architecture=="x64") | .download_url')"
+curl -sSfL -o runner.tar.gz "$URL" && tar xzf runner.tar.gz
+
+TOKEN="$(gh api -X POST repos/$REPO/actions/runners/registration-token --jq .token)"
+./config.sh --url "https://github.com/$REPO" --token "$TOKEN" \
+  --name acs730-workstation --labels self-hosted,linux,x64 \
+  --unattended --replace
+```
+
+had to do: `sudo dnf install -y libicu krb5-libs openssl-libs zlib` otherwise svc.sh was not found
+then: `cd ~/actions-runner` and `./config.sh` then:
+
+```sh
+# still in ~/actions-runner
+ls -l svc.sh
+
+sudo ./svc.sh install ec2-user
+sudo ./svc.sh start
+sudo ./svc.sh status
+``` 
+
