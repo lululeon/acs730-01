@@ -35,8 +35,9 @@ KUBECONFIG="$CONF" kubectl config set-context --current \
   --user=lab7-deployer --namespace="$NS" >/dev/null
 
 echo "==> $CONF authenticates as the lab7-deployer ServiceAccount in $NS"
-echo -n "can patch deployments in $NS:  "; KUBECONFIG="$CONF" kubectl auth can-i patch deployments -n "$NS"
-echo -n "can delete deployments in $NS: "; KUBECONFIG="$CONF" kubectl auth can-i delete deployments -n "$NS"
-echo -n "can read secrets in $NS:       "; KUBECONFIG="$CONF" kubectl auth can-i get secrets -n "$NS"
-echo -n "can create namespaces:         "; KUBECONFIG="$CONF" kubectl auth can-i create namespaces
-echo -n "can delete nodes:              "; KUBECONFIG="$CONF" kubectl auth can-i delete nodes
+# kubectl auth can-i exits 1 for "no"; keep going under set -e
+echo -n "can patch deployments in $NS:  "; KUBECONFIG="$CONF" kubectl auth can-i patch deployments -n "$NS" || true
+echo -n "can delete deployments in $NS: "; KUBECONFIG="$CONF" kubectl auth can-i delete deployments -n "$NS" || true
+echo -n "can read secrets in $NS:       "; KUBECONFIG="$CONF" kubectl auth can-i get secrets -n "$NS" || true
+echo -n "can create namespaces:         "; KUBECONFIG="$CONF" kubectl auth can-i create namespaces || true
+echo -n "can delete nodes:              "; KUBECONFIG="$CONF" kubectl auth can-i delete nodes || true
