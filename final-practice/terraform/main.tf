@@ -42,6 +42,22 @@ variable "app_port" {
   default     = 8000
 }
 
+variable "node_port" {
+  description = "Kubernetes NodePort the Service is exposed on."
+  type        = number
+  default     = 30080
+}
+
+variable "allowed_ingress_cidr" {
+  description = "The only CIDR allowed to reach the NodePort, e.g. your workstation's a.b.c.d/32. No default."
+  type        = string
+
+  validation {
+    condition     = can(cidrnetmask(var.allowed_ingress_cidr)) && var.allowed_ingress_cidr != "0.0.0.0/0"
+    error_message = "allowed_ingress_cidr must be a valid IPv4 CIDR and must not be 0.0.0.0/0."
+  }
+}
+
 locals {
   common_tags = {
     Project   = var.project
@@ -69,18 +85,19 @@ resource "aws_subnet" "app" {
   })
 }
 
-# Written in a hurry by somebody who wanted the demo to work.
+# Only the NodePort, and only from a CIDR the caller supplies. There is no
+# default on purpose: a missing value fails the plan instead of opening the port.
 resource "aws_security_group" "app" {
   name        = "${var.project}-app"
   description = "Application node access"
   vpc_id      = aws_vpc.app.id
 
   ingress {
-    description = "Application and node ports"
-    from_port   = 0
-    to_port     = 65535
+    description = "Kubernetes NodePort from the allowed CIDR only"
+    from_port   = var.node_port
+    to_port     = var.node_port
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = [var.allowed_ingress_cidr]
   }
 
   egress {
