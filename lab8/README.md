@@ -1,5 +1,6 @@
 # Lab 8
 
-Instructions for this section will be provided in class and on Blackboard when we reach it.
+# Notes
+Successful branch protection rule:
 
-Put your work for Lab 8 in this folder.
+![branch protection triggered](./evidence/pr-blocked.png)
