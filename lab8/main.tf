@@ -38,10 +38,8 @@ resource "aws_s3_bucket_public_access_block" "artifacts" {
 resource "aws_ebs_volume" "scratch" {
   availability_zone = "${var.region}a"
   size              = 1
-  #encrypted         = true
-  encrypted         = false
-  # also disable key else aws will refuse to apply volume that names a key but has encrypted set to false
-  #kms_key_id        = aws_kms_key.artifacts.arn
+  encrypted         = true
+  kms_key_id        = aws_kms_key.artifacts.arn
 
   tags = {
     Name = "acs730-lab8-scratch"
@@ -54,13 +52,11 @@ resource "aws_security_group" "admin" {
   vpc_id      = data.aws_vpc.default.id
 
   ingress {
-    #description = "SSH from one address only"
-    description = "SSH temporarily open so the TA can get in"
+    description = "SSH from one address only"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    #cidr_blocks = [var.admin_cidr]
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = [var.admin_cidr]
   }
 
   egress {
