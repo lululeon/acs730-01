@@ -42,6 +42,22 @@ variable "app_port" {
   default     = 8000
 }
 
+variable "node_port" {
+  description = "Kubernetes NodePort the Service is exposed on."
+  type        = number
+  default     = 30080
+}
+
+variable "allowed_ingress_cidr" {
+  description = "The only CIDR allowed to reach the NodePort, e.g. your workstation's a.b.c.d/32. No default."
+  type        = string
+
+  validation {
+    condition     = can(cidrnetmask(var.allowed_ingress_cidr)) && var.allowed_ingress_cidr != "0.0.0.0/0"
+    error_message = "allowed_ingress_cidr must be a valid IPv4 CIDR and must not be 0.0.0.0/0."
+  }
+}
+
 locals {
   common_tags = {
     Project   = var.project
@@ -69,18 +85,19 @@ resource "aws_subnet" "app" {
   })
 }
 
-# Written in a hurry by somebody who wanted the demo to work.
+# Only the NodePort, and only from a CIDR the caller supplies. There is no
+# default on purpose: a missing value fails the plan instead of opening the port.
 resource "aws_security_group" "app" {
   name        = "${var.project}-app"
   description = "Application node access"
   vpc_id      = aws_vpc.app.id
 
   ingress {
-    description = "Application and node ports"
-    from_port   = 0
-    to_port     = 65535
+    description = "Kubernetes NodePort from the allowed CIDR only"
+    from_port   = var.node_port
+    to_port     = var.node_port
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = [var.allowed_ingress_cidr]
   }
 
   egress {
@@ -104,4 +121,48 @@ output "vpc_id" {
 output "app_security_group_id" {
   description = "ID of the application security group."
   value       = aws_security_group.app.id
+}
+
+# Task 5: health signal. A Route 53 health check probes /healthz on the NodePort
+# every 30s; CloudWatch publishes HealthCheckStatus every 60s, so period = 60.
+variable "app_health_ip" {
+  description = "Public IP of the node serving the NodePort, probed by the health check."
+  type        = string
+  default     = "203.0.113.10"
+}
+
+resource "aws_route53_health_check" "app" {
+  ip_address        = var.app_health_ip
+  port              = var.node_port
+  type              = "HTTP"
+  resource_path     = "/healthz"
+  request_interval  = 30
+  failure_threshold = 3
+
+  tags = merge(local.common_tags, { Name = "${var.project}-healthz" })
+}
+
+resource "aws_kms_key" "alerts" {
+  description         = "${var.project} SNS alerts key"
+  enable_key_rotation = true
+}
+
+resource "aws_sns_topic" "alerts" {
+  name              = "${var.project}-alerts"
+  kms_master_key_id = aws_kms_key.alerts.arn
+}
+
+resource "aws_cloudwatch_metric_alarm" "app_unhealthy" {
+  alarm_name          = "${var.project}-healthz-failing"
+  alarm_description   = "/healthz on the NodePort is failing"
+  namespace           = "AWS/Route53"
+  metric_name         = "HealthCheckStatus"
+  dimensions          = { HealthCheckId = aws_route53_health_check.app.id }
+  statistic           = "Minimum"
+  period              = 60
+  evaluation_periods  = 2
+  threshold           = 1
+  comparison_operator = "LessThanThreshold"
+  treat_missing_data  = "breaching"
+  alarm_actions       = [aws_sns_topic.alerts.arn]
 }
